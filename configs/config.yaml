@@ -1,0 +1,59 @@
+# PneumoVision configuration.
+# All paths are relative to the project root unless absolute.
+# Environment variables override selected values (see .env.example).
+
+project:
+  name: PneumoVision
+  seed: 42
+
+data:
+  # Root of the extracted dataset (the folder that contains train/ val/ test/).
+  # Override with PNEUMOVISION_DATA_DIR. If the path does not exist, the loader
+  # searches data/ and the kagglehub cache for a valid chest_xray folder.
+  data_dir: data/chest_xray
+  class_names: [NORMAL, PNEUMONIA]   # index 0 = NORMAL, index 1 = PNEUMONIA (fixed)
+  image_size: [224, 224]
+  allowed_extensions: [.jpeg, .jpg, .png]
+  # The official val/ split has only 16 images, which is too small for model
+  # selection. "patient_split" pools train/ + val/ and carves a validation set
+  # grouped by patient ID (prevents the same patient appearing in both).
+  # "official" uses the original val/ folder as-is. test/ is never touched.
+  validation_strategy: patient_split
+  validation_fraction: 0.1
+
+augmentation:
+  # Conservative, applied to training images only. No horizontal flips:
+  # chest anatomy is not left/right symmetric (e.g. heart position).
+  enabled: true
+  rotation: 0.03        # fraction of a full circle (~±10 degrees)
+  zoom: 0.10
+  translation: 0.05
+  contrast: 0.10
+
+training:
+  batch_size: 32
+  epochs: 10
+  learning_rate: 0.001
+  dropout: 0.3
+  dense_units: 128
+  use_class_weights: true
+  early_stopping_patience: 4
+  reduce_lr_patience: 2
+  reduce_lr_factor: 0.3
+  monitor: val_auc          # metric used for checkpointing / early stopping
+
+fine_tuning:
+  epochs: 5
+  learning_rate: 0.00001
+  unfreeze_layers: 40       # number of top backbone layers to unfreeze (BatchNorm stays frozen)
+
+model:
+  efficientnet_weights: imagenet   # set to null to train from random init (offline)
+  gradcam_layer: top_activation    # last conv activation of EfficientNetB0
+  decision_threshold: 0.5
+
+paths:
+  models_dir: models
+  reports_dir: reports
+  # Checkpoint used by the Streamlit app. Override with PNEUMOVISION_MODEL_PATH.
+  default_model: models/efficientnet_best.keras

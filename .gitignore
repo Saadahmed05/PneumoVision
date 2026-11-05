@@ -1,0 +1,53 @@
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Local datasets (never commit / redistribute)
+data/*
+!data/README.md
+chest_xray/
+*.zip
+
+# Model checkpoints and weights
+models/*
+!models/README.md
+*.keras
+*.h5
+*.weights.h5
+saved_model/
+
+# Generated reports (re-create with src.evaluate / src.train)
+reports/*
+!reports/README.md
+
+# Logs and temporary files
+logs/
+*.log
+tmp/
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Local secrets
+kaggle.json
+.streamlit/secrets.toml
+
+# Local tooling / editor
+.claude/
+
+# Word copy of the report (PDF is committed)
+docs/*.docx
+
+# Raw screenshots (README copies live in assets/)
+screenshots/*.png

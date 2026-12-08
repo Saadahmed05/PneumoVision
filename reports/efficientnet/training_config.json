@@ -1,0 +1,78 @@
+{
+  "args": {
+    "model": "efficientnet",
+    "epochs": 4
+  },
+  "config": {
+    "project": {
+      "name": "PneumoVision",
+      "seed": 42
+    },
+    "data": {
+      "data_dir": "data/chest_xray",
+      "class_names": [
+        "NORMAL",
+        "PNEUMONIA"
+      ],
+      "image_size": [
+        224,
+        224
+      ],
+      "allowed_extensions": [
+        ".jpeg",
+        ".jpg",
+        ".png"
+      ],
+      "validation_strategy": "patient_split",
+      "validation_fraction": 0.1
+    },
+    "augmentation": {
+      "enabled": true,
+      "rotation": 0.03,
+      "zoom": 0.1,
+      "translation": 0.05,
+      "contrast": 0.1
+    },
+    "training": {
+      "batch_size": 32,
+      "epochs": 10,
+      "learning_rate": 0.001,
+      "dropout": 0.3,
+      "dense_units": 128,
+      "use_class_weights": true,
+      "early_stopping_patience": 4,
+      "reduce_lr_patience": 2,
+      "reduce_lr_factor": 0.3,
+      "monitor": "val_auc"
+    },
+    "fine_tuning": {
+      "epochs": 5,
+      "learning_rate": 1e-05,
+      "unfreeze_layers": 40
+    },
+    "model": {
+      "efficientnet_weights": "imagenet",
+      "gradcam_layer": "top_activation",
+      "decision_threshold": 0.5
+    },
+    "paths": {
+      "models_dir": "models",
+      "reports_dir": "reports",
+      "default_model": "models/efficientnet_best.keras"
+    }
+  },
+  "dataset_counts": {
+    "train": {
+      "NORMAL": 1341,
+      "PNEUMONIA": 3875
+    },
+    "val": {
+      "NORMAL": 8,
+      "PNEUMONIA": 8
+    },
+    "test": {
+      "NORMAL": 234,
+      "PNEUMONIA": 390
+    }
+  }
+}

@@ -26,10 +26,16 @@ models/*
 *.h5
 *.weights.h5
 saved_model/
+# The deployed checkpoint (19 MB) is committed so Streamlit Community Cloud can serve it
+!models/efficientnet_best.keras
+!models/efficientnet_metadata.json
 
 # Generated reports (re-create with src.evaluate / src.train)
 reports/*
 !reports/README.md
+# Committed test-set report shown on the live app's Model Performance page
+!reports/efficientnet/
+!reports/figures/
 
 # Logs and temporary files
 logs/

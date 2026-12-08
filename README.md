@@ -101,7 +101,7 @@ flowchart LR
 ## Tech stack
 
 Python 3.12 · TensorFlow 2.x / Keras 3 · EfficientNetB0 · NumPy · Pandas · Matplotlib · Seaborn ·
-scikit-learn · OpenCV · Pillow · Streamlit · Pytest · Git. See `requirements.txt` for tested versions.
+scikit-learn · OpenCV · Pillow · Streamlit · Pytest · Git. See `requirements-dev.txt` (full toolchain) and `requirements.txt` (app runtime only).
 
 ## Project structure
 
@@ -123,7 +123,7 @@ PneumoVision/
 ├── docs/                 # lab report (PDF)
 ├── data/ models/ reports/ notebooks/ screenshots/   # each with a README
 ├── .streamlit/config.toml  # theme + upload limit
-├── requirements.txt  pytest.ini  .env.example  .gitignore  LICENSE
+├── requirements.txt  requirements-dev.txt  pytest.ini  .env.example  .gitignore  LICENSE
 ```
 
 ## Dataset
@@ -164,7 +164,7 @@ Python 3.10–3.12 is recommended (TensorFlow wheels for 3.13 depend on the TF r
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 ```
 
 **macOS / Linux**
@@ -173,7 +173,7 @@ pip install -r requirements.txt
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 ```
 
 > If your project folder is synced by OneDrive/Dropbox, create the virtual environment outside it
@@ -271,14 +271,13 @@ images, so it runs offline in ~1–2 minutes on CPU.
 
 ## Deployment (Streamlit Community Cloud)
 
-1. Push the repository to GitHub (datasets are git-ignored).
-2. Provide a checkpoint: commit `models/efficientnet_best.keras` + metadata deliberately (≈20 MB; Git LFS is
-   an option) or host it yourself and set `PNEUMOVISION_MODEL_PATH`.
-3. On share.streamlit.io choose `app.py`, Python 3.12. Dependencies come from `requirements.txt`
-   (it uses `opencv-python-headless`, which works on headless servers).
+1. The repository already contains what the app needs: the checkpoint `models/efficientnet_best.keras` (19 MB)
+   with its metadata, the test-set report in `reports/`, and three sample X-rays in `samples/` (CC BY 4.0, see
+   `samples/README.md`). Datasets stay git-ignored.
+2. On share.streamlit.io choose this repo, branch `main`, file `app.py`, Python 3.12.
+3. Dependencies come from `requirements.txt`, which holds runtime packages only (`tensorflow-cpu`,
+   `opencv-python-headless`). Training, evaluation and test tools are in `requirements-dev.txt`.
 4. The app never downloads the dataset or weights at start-up and degrades gracefully without a model.
-
-Deployment has not been performed as part of this project setup.
 
 ## Troubleshooting
 

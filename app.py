@@ -20,6 +20,16 @@ st.set_page_config(page_title="PneumoVision", page_icon="🫁", layout="wide", i
 CFG = load_config()
 MODELS_DIR = resolve_path(CFG["paths"]["models_dir"])
 REPORTS_DIR = resolve_path(CFG["paths"]["reports_dir"])
+SAMPLES_DIR = PROJECT_ROOT / "samples"
+SAMPLES = {
+    label: SAMPLES_DIR / fname
+    for label, fname in [
+        ("Normal X-ray (classified correctly)", "normal_IM-0009-0001.jpeg"),
+        ("Pneumonia X-ray (classified correctly)", "pneumonia_person100_bacteria_477.jpeg"),
+        ("Normal X-ray the model gets wrong (false positive)", "normal_misclassified_IM-0001-0001.jpeg"),
+    ]
+    if (SAMPLES_DIR / fname).exists()
+}
 BLUE, TEAL, SLATE = "#1d4ed8", "#0f766e", "#475569"
 
 st.markdown(
@@ -190,14 +200,25 @@ def page_analysis() -> None:
     elif predictor.metadata.get("smoke_test"):
         st.warning("This checkpoint is from a smoke-test run on a small subset; predictions are not meaningful.")
 
-    upload = st.file_uploader("Upload a chest X-ray (PNG, JPG or JPEG)", type=["png", "jpg", "jpeg"])
-    if upload is None:
-        st.info("Upload an image to begin. Nothing is stored or sent anywhere.")
-        return
+    source = st.radio("Image source", ["Try a sample X-ray", "Upload my own"], horizontal=True)
+    if source == "Try a sample X-ray":
+        if not SAMPLES:
+            st.info("No sample images are bundled with this copy of the app.")
+            return
+        label = st.selectbox("Sample (from the held-out test set)", list(SAMPLES))
+        name = SAMPLES[label].name
+        data = SAMPLES[label].read_bytes()
+        st.caption("Test images from Kermany et al. (2018), CC BY 4.0. See samples/README.md.")
+    else:
+        upload = st.file_uploader("Upload a chest X-ray (PNG, JPG or JPEG)", type=["png", "jpg", "jpeg"])
+        if upload is None:
+            st.info("Upload an image to begin. It is processed in memory and never stored.")
+            return
+        name = upload.name
+        data = upload.getvalue()
 
     from src.preprocessing import InvalidImageError, load_image
 
-    data = upload.getvalue()
     try:
         image = load_image(data)
     except InvalidImageError as exc:
@@ -206,7 +227,7 @@ def page_analysis() -> None:
 
     left, right = st.columns([1, 1])
     with left:
-        st.image(image, caption=f"Uploaded: {upload.name} ({image.shape[1]}×{image.shape[0]} px)",
+        st.image(image, caption=f"Input: {name} ({image.shape[1]}×{image.shape[0]} px)",
                  width="stretch")
     with right:
         want_cam = st.toggle("Generate Grad-CAM heatmap", value=True)
@@ -247,7 +268,7 @@ def page_analysis() -> None:
         buf = io.BytesIO()
         Image.fromarray(result.overlay).save(buf, format="PNG")
         st.download_button("Download heatmap overlay (PNG)", buf.getvalue(),
-                           file_name=f"gradcam_{Path(upload.name).stem}.png", mime="image/png")
+                           file_name=f"gradcam_{Path(name).stem}.png", mime="image/png")
         st.caption("Warm colors mark regions that most increased the model's score for the predicted class. "
                    "This reflects the model's learned behavior, not a verified clinical finding.")
 

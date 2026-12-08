@@ -1,0 +1,32 @@
+{
+  "model_type": "efficientnet",
+  "checkpoint": "efficientnet_best.keras",
+  "class_names": [
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "image_size": [
+    224,
+    224
+  ],
+  "input_range": [
+    0,
+    255
+  ],
+  "decision_threshold": 0.5,
+  "threshold_source": "config",
+  "validation_youden_threshold": 0.6649651527404785,
+  "pretrained_backbone": true,
+  "gradcam_layer": "top_activation",
+  "smoke_test": false,
+  "train_images": 4709,
+  "val_images": 523,
+  "validation_strategy": "patient_split",
+  "best_val_auc": 0.9899770904925544,
+  "best_val_accuracy_at_threshold": 0.9464627151051626,
+  "epochs_run": 4,
+  "trained_at": "2026-11-01T12:34:59+00:00",
+  "tensorflow": "2.20.0",
+  "keras": "3.15.1",
+  "device": "CPU"
+}

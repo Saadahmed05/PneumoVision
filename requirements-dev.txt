@@ -1,0 +1,14 @@
+# Tested with Python 3.12 on Windows (CPU).
+tensorflow>=2.17,<2.21
+numpy>=1.26,<2.2
+pandas>=2.2,<4
+matplotlib>=3.8,<4
+seaborn>=0.13,<0.14
+scikit-learn>=1.4,<2
+opencv-python-headless>=4.10,<6
+pillow>=10.3,<14
+streamlit>=1.50,<2
+pyyaml>=6.0,<7
+pytest>=8.0,<10
+kagglehub>=0.3,<2
+ruff>=0.6

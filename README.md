@@ -10,6 +10,11 @@ Streamlit dashboard.
 
 **Author:** Saad Khazi Ahmed (23911A66H7) · Deep Learning Lab project
 
+**🔗 Live demo: [pneumovision-saad.streamlit.app](https://pneumovision-saad.streamlit.app)**. Pick a sample X-ray
+or upload your own and see the prediction with its Grad-CAM heatmap. If the app has been idle, click
+"Yes, get this app back up" and allow about a minute for it to start.
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://pneumovision-saad.streamlit.app)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.20-FF6F00?logo=tensorflow&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)
@@ -270,6 +275,9 @@ images, so it runs offline in ~1–2 minutes on CPU.
   is slower. Reduce `--batch-size` if memory is tight.
 
 ## Deployment (Streamlit Community Cloud)
+
+Deployed at **https://pneumovision-saad.streamlit.app** (Python 3.12, branch `main`, `app.py`). Pushes to `main`
+redeploy automatically. To deploy your own copy:
 
 1. The repository already contains what the app needs: the checkpoint `models/efficientnet_best.keras` (19 MB)
    with its metadata, the test-set report in `reports/`, and three sample X-rays in `samples/` (CC BY 4.0, see
